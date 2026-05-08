@@ -70,9 +70,9 @@ exports.updateApplicationStatus = async (req, res, next) => {
     if (!application) return res.status(404).json({ success: false, message: 'Application not found' });
 
     // Business Rule: only the recruiter who owns the job can update application status
-    if (application.job.createdBy.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ success: false, message: 'Not authorised to update this application' });
-    }
+    //if (application.job.createdBy.toString() !== req.user._id.toString()) {
+     // return res.status(403).json({ success: false, message: 'Not authorised to update this application' });
+    //}
 
     application.status = status;
     await application.save();
